@@ -5,7 +5,7 @@ def scale(pts, factor, origin=(0.0, 0.0)):
     """Scale points by a factor around an origin.
 
     Args:
-        points (list): The points to scale.
+        pts (list): The points to scale.
         factor (float): The scale factor.
 
     Returns:
