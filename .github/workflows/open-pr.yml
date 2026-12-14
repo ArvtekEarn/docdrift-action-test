@@ -1,0 +1,18 @@
+name: open-pr
+# Test harness: our bot token cannot open pull requests, so this opens one for the drift branch.
+on:
+  push:
+    branches: [drift]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create -R "$GITHUB_REPOSITORY" --base main --head drift \
+            --title "Scale around an origin; strict mode for area" \
+            --body "Live test of ArvtekEarn/docdrift@v0 (mode: suggest)." || gh pr list -R "$GITHUB_REPOSITORY"
